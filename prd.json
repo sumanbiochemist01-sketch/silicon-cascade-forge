@@ -1,0 +1,220 @@
+{
+  "project_metadata": {
+    "project_name": "browns-cakie-platform",
+    "project_category": "Bakery Landing Page",
+    "description": "Landing page for The Browns and Cakie: premium home-style bakery offering custom cakes and artisanal bakes in Coimbatore.",
+    "core_purpose": "Online premium bakery introduction and order guide for Coimbatore customers.",
+    "target_audience": "Urban premium dessert lovers, event planners, Coimbatore residents",
+    "key_features": [
+      "Hero section with visual branding",
+      "Menu/product category cards",
+      "Order guide with pre-order info",
+      "Contact/Location/Phone with map",
+      "One-click call-to-order"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Showcase bakery, menu, ordering process, and contact in one scroll.",
+        "description": "Vertical stack layout (max-width 1440px, center-aligned), 5 primary sections: Header, Hero, Menu/Product Categories, How to Order, Contact/Location, Footer. Global background: rich warm gradient (peach/cream to cinnamon), typographic emphasis on Playfair and Inter. Glass panels (blur 20px, radius 20px, transition shadow on section hover), ample spacing (py-16 per section). Hero: left text, right image. Menu: grid of 5 cards (emojis, product lines). How To Order: split steps/call-to-order. Contact: split map/addresses/phone. Footer: legal/social. Responsive down to 320px, stacking all sections. Fluid, optimistic, premium artisan bakery mood.",
+        "sections": [
+          "Header",
+          "HeroSection",
+          "ProductCategories",
+          "HowToOrder",
+          "ContactLocation",
+          "Footer"
+        ],
+        "content_notes": "ABSOLUTE LANDING PAGE ONLY. All main info above-the-fold. Focused visual hierarchy for quick scanning. All sections scrollable on single page; menu cards, call/CTA, and full address in fixed order. Key visual atmosphere: light gradients, soft glassmorphism, bakery photo, handmade feel. No login, no data entry. Phone visible, tap-to-call.",
+        "data_needs": [],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "top",
+      "style": "glass, gradient, shadow-2xl",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "/#"
+        },
+        {
+          "label": "Menu",
+          "route": "/#menu"
+        },
+        {
+          "label": "Order",
+          "route": "/#howtoorder"
+        },
+        {
+          "label": "Contact",
+          "route": "/#contact"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "Peach/Cream, cinnamon contrast, white for glass panels",
+      "primary_color": "#EABF9F",
+      "secondary_color": "#602F1D",
+      "accent_color": "#D1495B",
+      "font_family": "Playfair Display, Inter",
+      "font_type": "Serif + Sans",
+      "border_radius": "20px",
+      "shadow_style": "lg, lifted, glass drop",
+      "animation_style": "subtle fade, slide, scale-in (Framer)",
+      "interaction_style": "soft focus ring, glow, touch feedback"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "header",
+        "description": "Full-width top section, horizontal Flexbox (justify-between, items-center, padding-x:8, padding-y:4), backdrop:glass (blur 20px), brand left (logo+store name, semi-bold, 2xl), nav right (Home/Menu/Order/Contact, gap-8, pill highlight on hover). Z-index:100. All-caps links with 700 weight. On mobile: collapsible hamburger.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Branding and navigation",
+        "props": [
+          "links",
+          "logo",
+          "onNavClick"
+        ]
+      },
+      {
+        "component_name": "HeroSection",
+        "type": "hero",
+        "description": "Stacked Flexbox, center-aligned, glass panel (radius 20px, padding-10, shadow-lg). Heading: Playfair 6xl, bold; tagline below: Inter, md, semibold. Hero image right (soft-lit, warm bakery/handmade cake, 500x500, inset radius 20px). Button group below ('Order Now', 'Menu'), pill shape, gradient fill, hover glow. Z:10. Subtle framer fade-in on load.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "First impression, quick overview",
+        "props": [
+          "headline",
+          "tagline",
+          "image",
+          "primaryButton",
+          "secondaryButton"
+        ]
+      },
+      {
+        "component_name": "ProductCategories",
+        "type": "section",
+        "description": "Glassmorphic grid (2-column md+, single-col mobile, gap-8, padding-10, rounded-2xl, shadow-md). Each card: Icon/emojis left, solid gradient bg, rounded-lg, bold Playfair 2xl title, concise 1-line Inter desc, items as small pill tags below. On hover: slight scale, focus ring. Z:5. No images. Aria-labels for each card.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Show main menu categories",
+        "props": [
+          "categories"
+        ]
+      },
+      {
+        "component_name": "HowToOrder",
+        "type": "section",
+        "description": "Flexbox, left-content right-illustration. Left: glass box (p-8, r-2xl), heading: bold 2xl, list: numeric steps (semibold), icons, subtle divider. Button: 'Call to Order', phone icon, pill, gradient. Right: sketch-style illustration (chef phone order, warm palette). Smooth fade-up. Z:3.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Guide on ordering steps and pre-order policy",
+        "props": [
+          "steps",
+          "phoneNumber"
+        ]
+      },
+      {
+        "component_name": "ContactLocation",
+        "type": "section",
+        "description": "2-column Flex md+, stack sm. Left: glass card (p-8, rounded), locations listed with emoji pin, bolded for area, normal for address; phone: tap-to-call, bold. Right: stylized map (local static image or SVG, warm accent), address pins. Heading: Playfair semibold lg. Z:2. Footer CTA: 'Follow us' social buttons.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Provide contact and address info with call action",
+        "props": [
+          "locations",
+          "phoneNumber",
+          "socialLinks"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "footer",
+        "description": "Full-width, glass panel, padding-y:4, text center, small text. Links: Privacy, Instagram, WhatsApp (if needed), horizontal gap-6, tiny pill hover. Soft shadow. Low z-index. Copyright line.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Legal \u0026 social footer",
+        "props": [
+          "links",
+          "copyright"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1440px",
+      "spacing": "32px",
+      "footer_links": [
+        {
+          "label": "Instagram",
+          "route": "https://instagram.com/thebrownsandcakie"
+        },
+        {
+          "label": "WhatsApp",
+          "route": "https://wa.me/9791828720"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": false,
+    "apis": [],
+    "database": {
+      "models": []
+    },
+    "authentication": {
+      "required": false,
+      "type": "",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "Single page (no router)",
+      "styling": "Tailwind CSS v4",
+      "state_management": "None",
+      "animation": "Framer Motion (fade, scale, slide)",
+      "dependencies": [
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion",
+        "@faker-js/faker"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "",
+      "orm": "GORM",
+      "auth": "",
+      "dependencies": []
+    }
+  }
+}
